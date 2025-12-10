@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delicious Donuts Advertisement</title>
+<style>
+/* Reset some default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #fff8f0;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Container for the advertisement */
+.ad-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #fff;
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Header Styles */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 3em;
+  color: #d35400;
+  font-family: 'Brush Script MT', cursive;
+  letter-spacing: 2px;
+}
+
+/* Subheader */
+.subheader {
+  font-size: 1.2em;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Donut showcase section */
+.showcase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Donut card styles */
+.donut-card {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 250px;
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.donut-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Donut images */
+.donut-img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: transform 0.3s;
+}
+
+.donut-img:hover {
+  transform: scale(1.05);
+}
+
+/* Donut description */
+.donut-desc {
+  font-size: 1em;
+  color: #444;
+  margin-bottom: 10px;
+  height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price tag */
+.price {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+/* Order button */
+.order-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #d35400;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.order-btn:hover {
+  background-color: #e67e22;
+}
+
+/* Special Offers Section */
+.offers-section {
+  margin-top: 50px;
+  background-color: #fef9f4;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.offers-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.offers-header h2 {
+  font-size: 2em;
+  color: #c0392b;
+}
+
+.offer-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.offer {
+  background-color: #fff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 200px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.offer:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.offer h3 {
+  font-size: 1.2em;
+  color: #c0392b;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.offer p {
+  font-size: 0.9em;
+  color: #555;
+  text-align: center;
+}
+
+/* Testimonials Section */
+.testimonials {
+  margin-top: 50px;
+  background-color: #fff4e1;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.testimonials h2 {
+  text-align: center;
+  font-size: 2em;
+  color: #d35400;
+  margin-bottom: 20px;
+}
+
+.testimonial-slider {
+  position: relative;
+  overflow: hidden;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testimonial-slide {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.testimonial-slide.active {
+  display: block;
+}
+
+.testimonial-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.testimonial-text {
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* Call to Action */
+.cta-section {
+  margin-top: 50px;
+  background-color: #f39c12;
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 15px;
+  color: #fff;
+}
+
+.cta-section h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #fff;
+  color: #f39c12;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.cta-btn:hover {
+  background-color: #f1c40f;
+  color: #fff;
+}
+
+/* Footer */
+.footer {
+  margin-top: 50px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  text-align: center;
+  font-size: 0.9em;
+  color: #777;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .showcase {
+    flex-direction: column;
+    align-items: center;
+  }
+  .donut-card {
+    width: 90%;
+  }
+  .offer-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="ad-container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Delicious Donuts</h1>
+    <div class="subheader">Freshly baked, irresistible flavors!</div>
+  </div>
+
+  <!-- Donut Showcase -->
+  <section class="showcase">
+    <!-- Donut 1 -->
+    <div class="donut-card">
+      <img src="https://images.unsplash.com/photo-1606788075761-3f2a2b0f6d2d?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="Strawberry Glazed Donut" class="donut-img" />
+      <div class="donut-desc">Sweet strawberry glaze with sprinkles. Perfect for a joyful snack!</div>
+      <div class="price">$2.99</div>
+      <a href="#" class="order-btn">Order Now</a>
+    </div>
+    <!-- Donut 2 -->
+    <div class="donut-card">
+      <img src="https://images.unsplash.com/photo-1590080870888-4230f9d4f6d7?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="Chocolate Glazed Donut" class="donut-img" />
+      <div class="donut-desc">Rich chocolate glaze topped with crunchy nuts. A classic delight!</div>
+      <div class="price">$3.49</div>
+      <a href="#" class="order-btn">Order Now</a>
+    </div>
+    <!-- Donut 3 -->
+    <div class="donut-card">
+      <img src="https://images.unsplash.com/photo-1617196033881-59c0eb7b6f6d?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="Vanilla Sprinkled Donut" class="donut-img" />
+      <div class="donut-desc">Soft vanilla donut with colorful sprinkles. Kids love it!</div>
+      <div class="price">$2.49</div>
+      <a href="#" class="order-btn">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section class="offers-section">
+    <div class="offers-header">
+      <h2>Special Offers</h2>
+    </div>
+    <div class="offer-list">
+      <div class="offer">
+        <h3>Buy 1 Get 1 Free</h3>
+        <p>Enjoy double the fun with our special offer on select donuts!</p>
+      </div>
+      <div class="offer">
+        <h3>Weekend Discount</h3>
+        <p>Save 20% on all orders every weekend. Don't miss out!</p>
+      </div>
+      <div class="offer">
+        <h3>Family Pack</h3>
+        <p>Get a box of 12 donuts at a discounted price for your family gatherings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-slider" id="testimonial-slider">
+      <div class="testimonial-slide active">
+        <img src="https://images.unsplash.com/photo-1544725176-7c40e5a1d6d3?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="Customer 1" class="testimonial-img" />
+        <p class="testimonial-text">"Absolutely loved the donuts! Fresh and tasty every time."</p>
+        <p>- Emily R.</p>
+      </div>
+      <div class="testimonial-slide">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="Customer 2" class="testimonial-img" />
+        <p class="testimonial-text">"My kids can't get enough of these donuts. Highly recommended!"</p>
+        <p>- Mark T.</p>
+      </div>
+      <div class="testimonial-slide">
+        <img src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a0?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="Customer 3" class="testimonial-img" />
+        <p class="testimonial-text">"Best donuts in town! Love the variety and quality."</p>
+        <p>- Sarah K.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <h2>Ready to Satisfy Your Sweet Tooth?</h2>
+    <a href="#" class="cta-btn">Order Your Donuts Now</a>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; 2024 Delicious Donuts. All rights reserved.
+  </div>
+</div>
+
+<script>
+// JavaScript for Testimonials Slider
+const slides = document.querySelectorAll('.testimonial-slide');
+let currentSlide = 0;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === index);
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 4000); // Change slide every 4 seconds
+</script>
+</body>
+</html>
